@@ -1,46 +1,56 @@
 # indramodoro (React Native)
 
-Temporizador Pomodoro minimalista hecho con React Native + Expo. Sin librerías extra:
-solo `expo`, `react` y `react-native`.
+A minimalist Pomodoro timer: 25 min focus, 5 min short break, 15 min long break after 4 sessions.
 
-## Requisitos
+![Indramodoro Flutter](indramodoro-react.png)
 
-- [Node.js](https://nodejs.org) 20 o superior
-- La app **Expo Go** en tu celular (o un emulador de Android/iOS)
+## How to run (first time, web)
 
-## Instalar y ejecutar
+### 1. Install Node.js
 
-Estando dentro de esta carpeta:
+Skip this step if `node -v` already shows version 20 or higher. On Ubuntu / WSL:
 
 ```bash
-# 1. Instalar dependencias
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.1/install.sh | bash
+source ~/.bashrc
+nvm install --lts
+```
+
+On other systems, download it from [nodejs.org](https://nodejs.org).
+
+### 2. Install dependencies
+
+From the project folder (the one with `package.json`):
+
+```bash
 npm install
-
-# 2. Arrancar
-npm start
 ```
 
-Escanea el código QR con Expo Go (Android) o con la cámara (iOS), o presiona `a` / `i`
-en la terminal para abrir un emulador.
+Warnings about deprecated packages and vulnerabilities are normal. Do not run `npm audit fix --force`.
 
-Si Expo Go te dice que la versión del SDK no coincide, alinea las versiones y vuelve a arrancar:
+### 3. Add the web packages
+
+Expo needs these to run in the browser:
 
 ```bash
-npx expo install expo@latest
-npx expo install --fix
-npm start
+npx expo install react-dom react-native-web @expo/metro-runtime
 ```
 
-## Estructura
+### 4. Run
 
-- `src/PomodoroTimer.js`: lógica (etapas, pausa, reinicio, cambio automático). Sin UI.
-- `App.js`: la pantalla.
-- `index.js`: punto de entrada.
+```bash
+npx expo start --web
+```
 
-## Cómo evita desincronizarse
+The first build takes a moment. When it finishes, open `http://localhost:8081` in your browser.
 
-Mientras corre, el temporizador guarda la hora exacta en la que termina la etapa y
-el tiempo restante es siempre `hora de fin - hora actual`. El `setInterval` solo
-sirve para refrescar la pantalla y detectar el fin; si un tick llega tarde, el
-resultado sigue siendo correcto. Al pausar se guarda lo que faltaba, y al reanudar
-se calcula una nueva hora de fin.
+Press `r` in the terminal to reload, `Ctrl+C` to quit.
+
+### Next times
+
+Only step 4 is needed.
+
+## Structure
+
+- `src/PomodoroTimer.js`: timer logic
+- `App.js`: UI
